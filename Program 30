@@ -1,0 +1,41 @@
+class Solution:
+    def floodFill(self, image, sr, sc, newColor):
+        n, m = len(image), len(image[0])
+        original_color = image[sr][sc]
+        if original_color == newColor:
+            return image  # No need to fill if the color is same
+
+        def dfs(r, c):
+            if r < 0 or r >= n or c < 0 or c >= m:
+                return
+            if image[r][c] != original_color:
+                return
+            
+            # Fill the current pixel
+            image[r][c] = newColor
+
+            # Move in 4 directions
+            dfs(r+1, c)  # Down
+            dfs(r-1, c)  # Up
+            dfs(r, c+1)  # Right
+            dfs(r, c-1)  # Left
+
+        dfs(sr, sc)
+        return image
+
+# --- Example Usage ---
+if __name__ == "__main__":
+    obj = Solution()
+
+    image1 = [[1, 1, 1, 0],
+              [0, 1, 1, 1],
+              [1, 0, 1, 1]]
+    sr1, sc1, newColor1 = 1, 2, 2
+    print(obj.floodFill(image1, sr1, sc1, newColor1))
+    # Output: [[2, 2, 2, 0], [0, 2, 2, 2], [1, 0, 2, 2]]
+
+    image2 = [[0, 1, 0],
+              [0, 1, 0]]
+    sr2, sc2, newColor2 = 0, 1, 0
+    print(obj.floodFill(image2, sr2, sc2, newColor2))
+    # Output: [[0, 0, 0], [0, 0, 0]]
